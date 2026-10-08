@@ -1,0 +1,10 @@
+# Ruff 静态检查：CI 与本地统一入口（ruff check .）
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501", "B008"]  # B008: FastAPI Depends() 在默认参数里是惯用法
+
+[lint.per-file-ignores]
+"tests/*" = ["B011"]
