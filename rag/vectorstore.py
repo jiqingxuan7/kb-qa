@@ -82,7 +82,7 @@ def query_vectors(query: str, k: int, where: dict | None = None) -> list[dict]:
     coll = get_collection()
     res = coll.query(
         query_embeddings=[qvec],
-        n_results=min(k, count()),
+        n_results=max(1, min(int(k), count())),  # 兜底：n_results 必须 ≥ 1，否则 Chroma 抛错
         where=where or None,
         include=["metadatas", "documents", "distances"],
     )

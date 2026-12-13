@@ -1,0 +1,14 @@
+# 纯逻辑测试所需的最小依赖（CI test job 用）。
+# 刻意不装 torch / chromadb / sentence-transformers —— 单测把检索与
+# rerank 层都 monkeypatch 成假数据，避免 CI 下载 GB 级依赖，保持 lint/test 快速。
+# streamlit 本身不拉 torch（只含前端框架与少量依赖），装它是为了跑 app.py 的
+# 交互回归测试（tests/test_app_examples.py）。
+pytest>=8.2
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+numpy>=1.26          # tests/test_reranker.py 直接 import
+jieba>=0.42.1        # rag.retriever 顶层 import
+rank_bm25>=0.2.2     # load_bm25 惰性 import（缓存测试会真加载）
+pymupdf>=1.24        # 文本层 PDF 解析用例（importorskip）
+streamlit>=1.56,<2   # app.py 用 st.html unsafe_allow_javascript，限主版本防破坏

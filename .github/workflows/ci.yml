@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install ruff
+      - run: pip install -r requirements-dev.txt
       - run: ruff check .
 
   test:
@@ -21,6 +21,40 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: "pip" }
-      # 只装纯逻辑测试所需依赖（避开 torch/chromadb 下载，CI 快）
-      - run: pip install pytest pydantic-settings python-dotenv
-      - run: pytest tests/
+      # 单测把检索/rerank/向量库都 monkeypatch 掉，只需最小依赖，避开 GB 级下载。
+      - run: pip install -r requirements-test.txt
+      - run: pytest tests/ -q
+
+  # 检索质量回归闸门：真正把 README 承诺的 --baseline 接进 CI。
+  # 需要 reranker 权重（2.2G）才能复现 baseline 的 rerank 指标；用 Actions cache
+  # 缓存模型与向量库，命中后每次仅跑评测（零 LLM、约数分钟）。
+  eval-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: "pip" }
+      - run: pip install -r requirements.txt modelscope
+      - name: Cache models & index
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/models
+            data/chroma
+            ~/.cache/huggingface
+            data/bm25_index.json
+          key: eval-assets-${{ runner.os }}-v1-${{ hashFiles('requirements.txt', 'data/corpus/**') }}
+      # 无条件调用：脚本自身幂等（权重就绪即跳过）。避免缓存部分命中时
+      # 索引在、模型却缺失 → rerank 静默降级 → 指标对不上 baseline 而误报 FAIL。
+      - name: Ensure reranker weights
+        run: python -m scripts.download_models
+      - name: Build index if needed
+        run: |
+          if [ ! -f data/bm25_index.json ]; then
+            python -m scripts.build_index --rebuild
+          else
+            echo "索引已缓存，跳过建库"
+          fi
+      - name: Regression gate
+        run: python -m eval.run_eval --k 5 --baseline eval/baseline.json

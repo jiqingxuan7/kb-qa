@@ -16,3 +16,9 @@ data/sample_uploads/
 # 对照基线 eval/baseline.json 要提交（它是回归闸门的钉死参照）。
 eval/report.json
 eval/threshold_report.json
+
+# 本地大模型权重：单文件 2.1GB，超过 GitHub 100MB 警告线；部署时按 README 自行下载
+data/models/
+
+# WorkBuddy 本地会话/记忆数据，属于个人笔记，不入库
+.workbuddy/

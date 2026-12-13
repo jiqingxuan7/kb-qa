@@ -1,10 +1,12 @@
 """拒答阈值扫描：python -m eval.threshold_sweep [--save eval/threshold_report.json]
 
 兑现 README / guardrails 里那句"阈值 0.55 是评测集扫定的"——把它真的扫出来：
-对每个评测问题跑混合检索，取"最高向量余弦相似度"（= guardrails 用来判拒答的置信度），
-分成「应可答」和「库外应拒答」两堆，看它们的分布能不能干净切开、最优切点在哪。
+对每个评测问题跑混合检索，取 retrieve() 返回的"置信度"（= guardrails 用来判拒答的信号：
+启用 rerank 时为最高 cross-encoder rerank 分，否则回退最高向量余弦相似度），分成「应可答」
+和「库外应拒答」两堆，看它们的分布能不能干净切开、最优切点在哪。
 
 零 LLM、纯离线，只需先建库。产出的 JSON 报告可当"这个阈值不是拍脑袋"的证据留档。
+报告里同时记录本次置信度来源（rerank 是否启用），方便后续语料/模型变更后对照。
 """
 
 import argparse
@@ -15,6 +17,7 @@ import time
 from core.config import settings
 from eval.dataset import ANSWERABLE, UNANSWERABLE
 from eval.metrics import recommend_threshold
+from rag.reranker import is_active as reranker_active
 from rag.retriever import retrieve
 
 
@@ -49,13 +52,16 @@ def main():
                     help="允许被误拒的可答问题比例上限，默认 0.1")
     args = ap.parse_args()
 
+    rerank_on = reranker_active()
+    conf_src = "最高 cross-encoder rerank 分" if rerank_on else "向量余弦（rerank 未启用，降级）"
+
     t0 = time.perf_counter()
     samples, rows = _collect()
     ans = [s for s, label in samples if label]
     out = [s for s, label in samples if not label]
     rec = recommend_threshold(samples)
 
-    print("拒答阈值扫描（置信度=检索最高向量余弦相似度）\n")
+    print(f"拒答阈值扫描（置信度来源：{conf_src}）\n")
     print(f"  应可答  置信分布：{_dist(ans)}")
     print(f"  库外问题 置信分布：{_dist(out)}")
     print(f"  类间间隔 gap = 可答最低 {min(ans):.3f} - 库外最高 {max(out):.3f} = {rec['gap']:+.3f}"
@@ -82,6 +88,8 @@ def main():
             "built_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_ms": int((time.perf_counter() - t0) * 1000),
             "embedding_model": settings.embedding_model,
+            "rerank_active": rerank_on,
+            "confidence_source": conf_src,
             "current_refuse_min_score": cur,
             "recommend": rec,
             "answerable_min": round(min(ans), 4),
@@ -98,7 +106,6 @@ def main():
         print(f"\n报告已存 → {args.save}")
 
     # 哨兵退出码：当前阈值把"库外误答"和"可答误拒"都压在预算内则 0，否则 1。
-    # （语料变密后两类可能交叠、不存在完美可分点，故断言的是"错分可控"而非"完美可分"。）
     print(f"\n哨兵：库外误答 {fp}≤{args.max_false_answer:g} {'✓' if fa_ok else '✗'} · "
           f"误拒率 {fn}/{len(ans)}={fn/(len(ans) or 1):.3f}≤{args.max_false_refuse_rate:g} "
           f"{'✓' if fr_ok else '✗'}  → 阈值{'站得住' if ok else '需调整'}")

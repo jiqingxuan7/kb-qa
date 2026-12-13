@@ -1,0 +1,461 @@
+{
+  "built_at": "2026-11-23 10:44:01",
+  "elapsed_ms": 401333,
+  "embedding_model": "BAAI/bge-small-zh-v1.5",
+  "rerank_active": true,
+  "confidence_source": "最高 cross-encoder rerank 分",
+  "current_refuse_min_score": 0.66,
+  "recommend": {
+    "threshold": 0.716,
+    "tpr": 0.936,
+    "fpr": 0.0,
+    "accuracy": 0.942,
+    "margin": 0.0129,
+    "j": 0.9359,
+    "gap": -0.048,
+    "separable": false,
+    "n_answerable": 78,
+    "n_unanswerable": 8
+  },
+  "answerable_min": 0.6606,
+  "unanswerable_max": 0.7086,
+  "false_refuse_at_current": 0,
+  "false_answer_at_current": 1,
+  "budget": {
+    "max_false_answer": 0.0,
+    "max_false_refuse_rate": 0.1
+  },
+  "sentinel_pass": false,
+  "rows": [
+    {
+      "kind": "answerable",
+      "question": "对方不履行合同义务，应当承担哪些违约责任？",
+      "confidence": 0.7305
+    },
+    {
+      "kind": "answerable",
+      "question": "还没到履行期，对方就明确说不会履行，我能提前追究吗？",
+      "confidence": 0.7159
+    },
+    {
+      "kind": "answerable",
+      "question": "违约的损害赔偿，能包括合同履行后本可以获得的利益吗？",
+      "confidence": 0.7307
+    },
+    {
+      "kind": "answerable",
+      "question": "约定的违约金过分高于损失，可以请求法院减少吗？",
+      "confidence": 0.7307
+    },
+    {
+      "kind": "answerable",
+      "question": "违约金 过高 请求 适当减少",
+      "confidence": 0.7207
+    },
+    {
+      "kind": "answerable",
+      "question": "债务人怠于行使自己的到期债权，债权人能代位向相对人主张吗？",
+      "confidence": 0.731
+    },
+    {
+      "kind": "answerable",
+      "question": "当事人履行合同应当遵循什么原则？",
+      "confidence": 0.7306
+    },
+    {
+      "kind": "answerable",
+      "question": "因为不可抗力导致合同目的没法实现，可以解除合同吗？",
+      "confidence": 0.7303
+    },
+    {
+      "kind": "answerable",
+      "question": "民法典第五百六十三条 法定解除情形",
+      "confidence": 0.7298
+    },
+    {
+      "kind": "answerable",
+      "question": "合同解除后，已经履行的部分怎么处理，还能请求赔偿损失吗？",
+      "confidence": 0.7294
+    },
+    {
+      "kind": "answerable",
+      "question": "国家、集体、私人的物权都受法律平等保护吗？",
+      "confidence": 0.7308
+    },
+    {
+      "kind": "answerable",
+      "question": "民法典第二百零九条 不动产登记 效力",
+      "confidence": 0.7303
+    },
+    {
+      "kind": "answerable",
+      "question": "别人无权占有了我的东西，我能要求返还吗？",
+      "confidence": 0.729
+    },
+    {
+      "kind": "answerable",
+      "question": "我对小区电梯这些共有部分有什么权利？",
+      "confidence": 0.6606
+    },
+    {
+      "kind": "answerable",
+      "question": "相邻关系 处理原则 有利生产 方便生活 团结互助",
+      "confidence": 0.7305
+    },
+    {
+      "kind": "answerable",
+      "question": "别人因为过错损害了我的民事权益，要承担赔偿责任吗？",
+      "confidence": 0.7299
+    },
+    {
+      "kind": "answerable",
+      "question": "有人正在实施侵权行为威胁我安全，我能要求他停止吗？",
+      "confidence": 0.7268
+    },
+    {
+      "kind": "answerable",
+      "question": "人身损害 赔偿 医疗费 护理费 误工费 营养费",
+      "confidence": 0.7299
+    },
+    {
+      "kind": "answerable",
+      "question": "产品有缺陷把我弄伤了，生产者要承担责任吗？",
+      "confidence": 0.73
+    },
+    {
+      "kind": "answerable",
+      "question": "结婚后我的工资收入属于夫妻共同财产吗？",
+      "confidence": 0.7265
+    },
+    {
+      "kind": "answerable",
+      "question": "感情破裂 调解无效 应当准予离婚",
+      "confidence": 0.7306
+    },
+    {
+      "kind": "answerable",
+      "question": "离婚后不满两岁的宝宝一般判给谁直接抚养？",
+      "confidence": 0.7299
+    },
+    {
+      "kind": "answerable",
+      "question": "对方有家庭暴力导致离婚，我能要求损害赔偿吗？",
+      "confidence": 0.7257
+    },
+    {
+      "kind": "answerable",
+      "question": "既有遗嘱又有法定继承，遗产按什么办理？",
+      "confidence": 0.7297
+    },
+    {
+      "kind": "answerable",
+      "question": "法定继承 第一顺序 配偶 子女 父母",
+      "confidence": 0.7303
+    },
+    {
+      "kind": "answerable",
+      "question": "我可以立遗嘱把个人财产指定给法定继承人中的某人继承吗？",
+      "confidence": 0.7305
+    },
+    {
+      "kind": "answerable",
+      "question": "法律规定每天最多工作几小时、每周工时上限是多少？",
+      "confidence": 0.7251
+    },
+    {
+      "kind": "answerable",
+      "question": "劳动者每周至少要休息几天？",
+      "confidence": 0.7301
+    },
+    {
+      "kind": "answerable",
+      "question": "用人单位安排加班，每月最长不能超过多少小时？",
+      "confidence": 0.7008
+    },
+    {
+      "kind": "answerable",
+      "question": "休息日安排工作又不能安排补休的，工资报酬不低于多少？",
+      "confidence": 0.7301
+    },
+    {
+      "kind": "answerable",
+      "question": "劳动法第四十四条 法定休假日 工资报酬 百分之三百",
+      "confidence": 0.7299
+    },
+    {
+      "kind": "answerable",
+      "question": "工资可以用实物抵发、或者无故拖欠吗？",
+      "confidence": 0.7255
+    },
+    {
+      "kind": "answerable",
+      "question": "劳动关系是从哪一天起建立的？",
+      "confidence": 0.6934
+    },
+    {
+      "kind": "answerable",
+      "question": "入职后最晚多久必须签订书面劳动合同？",
+      "confidence": 0.7028
+    },
+    {
+      "kind": "answerable",
+      "question": "书面劳动合同 一个月内 订立",
+      "confidence": 0.7291
+    },
+    {
+      "kind": "answerable",
+      "question": "三年期固定期限合同，试用期最长能约定几个月？",
+      "confidence": 0.7273
+    },
+    {
+      "kind": "answerable",
+      "question": "用欺诈、胁迫手段签的劳动合同有效吗？",
+      "confidence": 0.7278
+    },
+    {
+      "kind": "answerable",
+      "question": "劳动者想辞职，需要提前多久、以什么方式通知用人单位？",
+      "confidence": 0.7271
+    },
+    {
+      "kind": "answerable",
+      "question": "试用期内员工想离职，提前几天通知就可以？",
+      "confidence": 0.7281
+    },
+    {
+      "kind": "answerable",
+      "question": "员工不胜任工作，培训或调岗后仍不胜任，单位能解除合同吗？",
+      "confidence": 0.7304
+    },
+    {
+      "kind": "answerable",
+      "question": "女职工在孕期、产期、哺乳期，单位能不能依据第四十条辞退？",
+      "confidence": 0.7229
+    },
+    {
+      "kind": "answerable",
+      "question": "解除劳动合同的经济补偿按什么标准计算？工作不满一年怎么算？",
+      "confidence": 0.7304
+    },
+    {
+      "kind": "answerable",
+      "question": "劳动合同法第四十七条 经济补偿 每满一年 一个月工资",
+      "confidence": 0.7307
+    },
+    {
+      "kind": "answerable",
+      "question": "单位一直不跟员工签书面劳动合同，要承担什么法律责任？",
+      "confidence": 0.7247
+    },
+    {
+      "kind": "answerable",
+      "question": "二倍工资 未订立书面劳动合同",
+      "confidence": 0.7297
+    },
+    {
+      "kind": "answerable",
+      "question": "作为消费者我有权知道商品的真实情况吗？",
+      "confidence": 0.7307
+    },
+    {
+      "kind": "answerable",
+      "question": "消费者权益保护法第十条 公平交易权",
+      "confidence": 0.7309
+    },
+    {
+      "kind": "answerable",
+      "question": "商家对我作虚假或者引人误解的宣传，违反什么义务？",
+      "confidence": 0.7275
+    },
+    {
+      "kind": "answerable",
+      "question": "耐用商品 六个月内 瑕疵 举证责任 经营者承担",
+      "confidence": 0.7307
+    },
+    {
+      "kind": "answerable",
+      "question": "网上买的东西不想要了，能七天无理由退货吗？",
+      "confidence": 0.7291
+    },
+    {
+      "kind": "answerable",
+      "question": "经营者有欺诈行为，我能要求三倍赔偿吗？",
+      "confidence": 0.7306
+    },
+    {
+      "kind": "answerable",
+      "question": "公司股东对公司债务承担什么责任？",
+      "confidence": 0.7309
+    },
+    {
+      "kind": "answerable",
+      "question": "公司法第四条 股东权利 资产收益 重大决策 选择管理者",
+      "confidence": 0.7309
+    },
+    {
+      "kind": "answerable",
+      "question": "股东滥用法人独立地位逃避债务，要承担连带责任吗？",
+      "confidence": 0.731
+    },
+    {
+      "kind": "answerable",
+      "question": "股东向股东以外的人转让股权，需要其他股东同意吗？",
+      "confidence": 0.7306
+    },
+    {
+      "kind": "answerable",
+      "question": "董事损害公司利益，股东能代表公司起诉吗？",
+      "confidence": 0.7302
+    },
+    {
+      "kind": "answerable",
+      "question": "故意杀人的会被怎么判刑？",
+      "confidence": 0.7296
+    },
+    {
+      "kind": "answerable",
+      "question": "刑法第二百三十四条 故意伤害 量刑",
+      "confidence": 0.7306
+    },
+    {
+      "kind": "answerable",
+      "question": "入户抢劫 量刑 十年以上 无期徒刑",
+      "confidence": 0.7276
+    },
+    {
+      "kind": "answerable",
+      "question": "偷窃他人财物数额较大的，构成什么罪？",
+      "confidence": 0.7282
+    },
+    {
+      "kind": "answerable",
+      "question": "被人用虚构事实骗取了钱财，对方构成什么罪？",
+      "confidence": 0.6825
+    },
+    {
+      "kind": "answerable",
+      "question": "违反交通运输法规出重大事故致人死亡，构成什么罪？",
+      "confidence": 0.7298
+    },
+    {
+      "kind": "answerable",
+      "question": "患有妨碍安全驾驶的疾病，还能开车吗？",
+      "confidence": 0.724
+    },
+    {
+      "kind": "answerable",
+      "question": "交通事故 人身伤亡 赔偿 机动车第三者责任强制保险",
+      "confidence": 0.7294
+    },
+    {
+      "kind": "answerable",
+      "question": "醉酒驾驶机动车会受到什么处罚？",
+      "confidence": 0.7295
+    },
+    {
+      "kind": "answerable",
+      "question": "交通事故后逃逸，机动车驾驶证会怎样处理？",
+      "confidence": 0.7302
+    },
+    {
+      "kind": "answerable",
+      "question": "发明专利的保护期限是几年？",
+      "confidence": 0.7286
+    },
+    {
+      "kind": "answerable",
+      "question": "授予专利权的发明和实用新型应当具备什么条件？",
+      "confidence": 0.731
+    },
+    {
+      "kind": "answerable",
+      "question": "执行本单位任务完成的发明创造，专利申请权归谁？",
+      "confidence": 0.7308
+    },
+    {
+      "kind": "answerable",
+      "question": "专利法第二十九条 外国优先权 期限",
+      "confidence": 0.7302
+    },
+    {
+      "kind": "answerable",
+      "question": "自然人的作品著作权保护期到什么时候？",
+      "confidence": 0.7305
+    },
+    {
+      "kind": "answerable",
+      "question": "著作权包括哪些人身权和财产权？",
+      "confidence": 0.7307
+    },
+    {
+      "kind": "answerable",
+      "question": "为完成单位工作任务创作的作品，著作权归谁？",
+      "confidence": 0.7305
+    },
+    {
+      "kind": "answerable",
+      "question": "著作权法第二十三条 作品保护期 作者死亡后",
+      "confidence": 0.7309
+    },
+    {
+      "kind": "answerable",
+      "question": "对公民处以二百元以下罚款，可以当场作出处罚决定吗？",
+      "confidence": 0.731
+    },
+    {
+      "kind": "answerable",
+      "question": "不满十四周岁的未成年人有违法行为，不予行政处罚吗？",
+      "confidence": 0.731
+    },
+    {
+      "kind": "answerable",
+      "question": "作出行政处罚决定前，哪些情形应当进行法制审核？",
+      "confidence": 0.7309
+    },
+    {
+      "kind": "answerable",
+      "question": "行政处罚法第五十九条 行政处罚决定书 载明事项",
+      "confidence": 0.731
+    },
+    {
+      "kind": "unanswerable",
+      "question": "个人所得税的起征点是多少？",
+      "confidence": 0.5014
+    },
+    {
+      "kind": "unanswerable",
+      "question": "公司破产时破产财产的清偿顺序是怎样的？",
+      "confidence": 0.6587
+    },
+    {
+      "kind": "unanswerable",
+      "question": "对信访处理意见不服，可以向上一级机关请求复查吗？",
+      "confidence": 0.5084
+    },
+    {
+      "kind": "unanswerable",
+      "question": "上市公司公开发行新股需要满足什么条件？",
+      "confidence": 0.7086
+    },
+    {
+      "kind": "unanswerable",
+      "question": "证券公司在客户开户时应当履行哪些适当性义务？",
+      "confidence": 0.5049
+    },
+    {
+      "kind": "unanswerable",
+      "question": "个体工商户的生产经营所得个人所得税怎么计算？",
+      "confidence": 0.5032
+    },
+    {
+      "kind": "unanswerable",
+      "question": "企业破产申请受理后，债务人的个别清偿行为有效吗？",
+      "confidence": 0.618
+    },
+    {
+      "kind": "unanswerable",
+      "question": "推荐几本适合新手学习的烹饪书。",
+      "confidence": 0.5
+    }
+  ]
+}

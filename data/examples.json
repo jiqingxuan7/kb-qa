@@ -1,0 +1,268 @@
+{
+  "version": 2,
+  "updated_at": "2026-11-26",
+  "note": "常见法律问题清单。confidence 为本地实测 rerank 置信度（拒答阈值 0.66）；verified_answerable=true 表示该问法已通过端到端验证：检索命中 → LLM 判定可作答 → 引用逐条核对。换语料后需重跑 eval 校准。",
+  "items": [
+    {
+      "id": "labor-double-wage",
+      "group": "劳动争议",
+      "question": "用人单位自用工之日起超过一个月不签劳动合同要付双倍工资吗？",
+      "law": "劳动合同法",
+      "article": "第八十二条",
+      "confidence": 0.7308,
+      "verified_answerable": true
+    },
+    {
+      "id": "labor-economy-compensation",
+      "group": "劳动争议",
+      "question": "劳动合同期满不续签，用人单位需要支付经济补偿吗？",
+      "law": "劳动合同法",
+      "article": "第四十六条",
+      "confidence": 0.7259,
+      "verified_answerable": true
+    },
+    {
+      "id": "labor-detain-id",
+      "group": "劳动争议",
+      "question": "用人单位可以扣押劳动者的身份证吗？",
+      "law": "劳动合同法",
+      "article": "第九条",
+      "confidence": 0.7306,
+      "verified_answerable": true
+    },
+    {
+      "id": "labor-overtime-pay",
+      "group": "劳动争议",
+      "question": "用人单位安排加班不支付加班费，劳动者可以主张什么？",
+      "law": "劳动合同法",
+      "article": "第三十一条",
+      "confidence": 0.7193,
+      "verified_answerable": true
+    },
+    {
+      "id": "labor-probation-3m",
+      "group": "劳动争议",
+      "question": "劳动合同期限一年，试用期约定三个月合法吗？",
+      "law": "劳动合同法",
+      "article": "第十九条",
+      "confidence": 0.7292,
+      "verified_answerable": true
+    },
+    {
+      "id": "labor-wrongful-termination",
+      "group": "劳动争议",
+      "question": "公司违法解除劳动合同，劳动者能要求赔偿金吗？",
+      "law": "劳动合同法",
+      "article": "第八十七条",
+      "confidence": 0.7179,
+      "verified_answerable": true
+    },
+    {
+      "id": "labor-probation-wage",
+      "group": "劳动争议",
+      "question": "劳动者在试用期工资不得低于本单位相同岗位最低档工资的百分之八十吗？",
+      "law": "劳动合同法",
+      "article": "第二十条",
+      "confidence": 0.731,
+      "verified_answerable": true
+    },
+    {
+      "id": "consumer-fraud-triple",
+      "group": "消费者权益",
+      "question": "经营者欺诈消费者，消费者可以要求三倍赔偿吗？",
+      "law": "消费者权益保护法",
+      "article": "第五十五条",
+      "confidence": 0.7308,
+      "verified_answerable": true
+    },
+    {
+      "id": "consumer-seven-day",
+      "group": "消费者权益",
+      "question": "网购商品七日无理由退货的期限是多久？",
+      "law": "消费者权益保护法",
+      "article": "第二十五条",
+      "confidence": 0.7254,
+      "verified_answerable": true
+    },
+    {
+      "id": "consumer-false-ad",
+      "group": "消费者权益",
+      "question": "经营者虚假宣传商品功效，消费者可以要求赔偿吗？",
+      "law": "消费者权益保护法",
+      "article": "第四十五条",
+      "confidence": 0.7309,
+      "verified_answerable": true
+    },
+    {
+      "id": "consumer-return-shipping",
+      "group": "消费者权益",
+      "question": "网购七日无理由退货的运费由谁承担？",
+      "law": "消费者权益保护法",
+      "article": "第二十五条",
+      "confidence": 0.7272,
+      "verified_answerable": true
+    },
+    {
+      "id": "traffic-dui-drive",
+      "group": "交通出行",
+      "question": "饮酒后驾驶机动车会受到什么处罚？",
+      "law": "道路交通安全法",
+      "article": "第九十一条",
+      "confidence": 0.7308,
+      "verified_answerable": true
+    },
+    {
+      "id": "traffic-hit-and-run",
+      "group": "交通出行",
+      "question": "发生交通事故后逃逸有什么后果？",
+      "law": "道路交通安全法",
+      "article": "第一百零一条",
+      "confidence": 0.7291,
+      "verified_answerable": true
+    },
+    {
+      "id": "criminal-dui-conviction",
+      "group": "刑事风险",
+      "question": "醉酒驾驶机动车的定罪标准是什么？",
+      "law": "刑法",
+      "article": "第一百三十三条",
+      "confidence": 0.6705,
+      "verified_answerable": true
+    },
+    {
+      "id": "criminal-self-defense",
+      "group": "刑事风险",
+      "question": "正当防卫造成损害需要承担刑事责任吗？",
+      "law": "刑法",
+      "article": "第二十条",
+      "confidence": 0.7309,
+      "verified_answerable": true
+    },
+    {
+      "id": "criminal-fraud",
+      "group": "刑事风险",
+      "question": "诈骗公私财物数额较大构成什么罪？",
+      "law": "刑法",
+      "article": "第二百六十六条",
+      "confidence": 0.7305,
+      "verified_answerable": true
+    },
+    {
+      "id": "criminal-assault",
+      "group": "刑事风险",
+      "question": "故意伤害他人身体要承担什么刑事责任？",
+      "law": "刑法",
+      "article": "第二百三十四条",
+      "confidence": 0.7287,
+      "verified_answerable": true
+    },
+    {
+      "id": "company-liability",
+      "group": "公司治理",
+      "question": "有限责任公司的股东承担什么责任？",
+      "law": "公司法",
+      "article": "第四条",
+      "confidence": 0.7305,
+      "verified_answerable": true
+    },
+    {
+      "id": "company-inspection",
+      "group": "公司治理",
+      "question": "公司股东可以查阅公司章程和股东会会议记录吗？",
+      "law": "公司法",
+      "article": "第五十七条",
+      "confidence": 0.7309,
+      "verified_answerable": true
+    },
+    {
+      "id": "company-account-books",
+      "group": "公司治理",
+      "question": "有限责任公司股东可以查阅公司会计账簿吗？",
+      "law": "公司法",
+      "article": "第五十七条",
+      "confidence": 0.7309,
+      "verified_answerable": true
+    },
+    {
+      "id": "company-shareholder-vote",
+      "group": "公司治理",
+      "question": "公司股东会决议需要多少表决权通过？",
+      "law": "公司法",
+      "article": "第一百一十六条",
+      "confidence": 0.7293,
+      "verified_answerable": true
+    },
+    {
+      "id": "contract-liquidated-damages",
+      "group": "合同与财产",
+      "question": "合同约定的违约金过高，可以请求法院减少吗？",
+      "law": "民法典",
+      "article": "第五百八十五条",
+      "confidence": 0.7287,
+      "verified_answerable": true
+    },
+    {
+      "id": "contract-delay-rescind",
+      "group": "合同与财产",
+      "question": "合同一方迟延履行，另一方可以解除合同吗？",
+      "law": "民法典",
+      "article": "第五百六十三条",
+      "confidence": 0.7271,
+      "verified_answerable": true
+    },
+    {
+      "id": "contract-deposit-double",
+      "group": "合同与财产",
+      "question": "交付定金后对方违约，可以要求双倍返还吗？",
+      "law": "民法典",
+      "article": "第五百八十七条",
+      "confidence": 0.7295,
+      "verified_answerable": true
+    },
+    {
+      "id": "ip-copyright-infringement",
+      "group": "知识产权",
+      "question": "未经许可使用他人作品构成著作权侵权吗？",
+      "law": "著作权法",
+      "article": "第五十二条",
+      "confidence": 0.7289,
+      "verified_answerable": true
+    },
+    {
+      "id": "ip-patent-term",
+      "group": "知识产权",
+      "question": "发明专利权的保护期限是多久？",
+      "law": "专利法",
+      "article": "第四十二条",
+      "confidence": 0.7299,
+      "verified_answerable": true
+    },
+    {
+      "id": "admin-penalty-types",
+      "group": "行政处罚",
+      "question": "行政处罚的种类有哪些？",
+      "law": "行政处罚法",
+      "article": "第九条",
+      "confidence": 0.7309,
+      "verified_answerable": true
+    },
+    {
+      "id": "admin-minor-exemption",
+      "group": "行政处罚",
+      "question": "违法行为轻微可以不予行政处罚吗？",
+      "law": "行政处罚法",
+      "article": "第三十三条",
+      "confidence": 0.7309,
+      "verified_answerable": true
+    },
+    {
+      "id": "inheritance-first-order",
+      "group": "继承",
+      "question": "法定继承的第一顺序继承人有哪些？",
+      "law": "民法典",
+      "article": "第一千一百二十七条",
+      "confidence": 0.7305,
+      "verified_answerable": true
+    }
+  ]
+}

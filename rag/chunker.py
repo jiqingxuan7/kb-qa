@@ -11,7 +11,10 @@ import re
 # 章/节/编 级标题：形如「第一章　一般规定」「第二编 合同」。不含"条"。
 _HEADING_RE = re.compile(r"^第[一二三四五六七八九十百千零〇0-9]+[编章节]\s*\S*")
 # 条 级起始：形如「第五百八十五条　当事人可以约定...」
-_ARTICLE_RE = re.compile(r"^(第[一二三四五六七八九十百千零〇0-9]+条)\s*(.*)")
+# 兼容「第X条之N」增补条款（如刑法「第一百三十三条之一」）：N 属于条号的一部分，
+# 不能被拦腰截断成「第一百三十三条」+ 正文「之一…」，否则条号标注错误、逐字引用对不上。
+_NUM = r"[一二三四五六七八九十百千零〇0-9]+"
+_ARTICLE_RE = re.compile(rf"^(第{_NUM}条(?:之{_NUM})?)\s*(.*)")
 
 
 def _article_id(law: str, article: str, body: str) -> str:
@@ -67,9 +70,11 @@ def chunk_legal(text: str, law_name: str) -> list[dict]:
             flush()
             current_chapter = line
             continue
-        # 普通正文行：归入当前条；若还没有当前条（文件开头的前言/总则说明），起一个匿名块
+        # 普通正文行：归入当前条；若还没有当前条（文件开头导语、或被章节标题
+        # 隔开的节前说明文字），直接丢弃——这些无"条号"的文本不可被逐字引用，
+        # 留着只会污染检索，故不生成"第0条(说明)"垃圾分块。
         if pending_article is None:
-            pending_article = {"article": "第0条(说明)", "lines": [line]}
+            continue
         else:
             pending_article["lines"].append(line)
     flush()
