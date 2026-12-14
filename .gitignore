@@ -22,3 +22,6 @@ data/models/
 
 # WorkBuddy 本地会话/记忆数据，属于个人笔记，不入库
 .workbuddy/
+
+# 一次性推送辅助脚本（含个人 GitHub 用户名），不入库
+scripts/push_to_github.sh
