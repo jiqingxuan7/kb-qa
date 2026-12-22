@@ -113,7 +113,7 @@ class Settings(BaseSettings):
             return defaults[name]
         return v
 
-    def resolve_owner(self, token: str | None) -> str | None:
+    def resolve_owner(self, token):  # 去掉 PEP604 注解，兼容旧 pydantic 解析（返回语义不变）
         """把访问口令映射到 owner 命名空间（服务端派生，客户端不可伪造）。
 
         未启用 → 'default'；启用且命中白名单 → 'u_'+sha256(token)[:12]；否则 None（401）。
